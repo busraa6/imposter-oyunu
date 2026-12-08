@@ -12,8 +12,6 @@ Kurulum yok, üyelik yok: oda kur → linki paylaş → herkes ismini yazıp kat
 ![Vanilla JS](https://img.shields.io/badge/Frontend-Vanilla%20JS-F7DF1E?logo=javascript&logoColor=black)
 ![Türkçe](https://img.shields.io/badge/Dil-T%C3%BCrk%C3%A7e-E30A17)
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/busraa6/imposter-oyunu)
-
 <img src="docs/ipuclari.jpg" alt="Masa etrafında oyuncular ve masaya konan ipucu kartları" width="760">
 
 </div>
@@ -91,10 +89,12 @@ Kurulum yok, üyelik yok: oda kur → linki paylaş → herkes ismini yazıp kat
 
 > Google Sites, GitHub Pages gibi **statik** siteler bu oyunu çalıştıramaz, çünkü odaları, süreleri ve oylamayı yöneten canlı bir sunucu gerekir.
 
+Tek bir yayın yeterli: herkes aynı linke girer, isterse kendi odasını kurar, isterse arkadaşının oda koduyla katılır. Aynı anda yüzlerce oda çalışabilir.
+
 ### Render.com (önerilen, ücretsiz)
-1. Yukarıdaki **Deploy to Render** düğmesine tıkla (ya da Render'da **New → Blueprint** ile bu repoyu seç).
-2. `render.yaml` her şeyi otomatik ayarlar, **Apply** de.
-3. Birkaç dakika sonra `https://imposter-oyunu-xxxx.onrender.com` gibi bir link alırsın. Arkadaşlarına bunu gönder 🎉
+1. Bu repoyu kendi GitHub hesabına fork'la ya da kopyala.
+2. Render'da **New → Blueprint** seç, repoyu bağla. `render.yaml` her şeyi otomatik ayarlar, **Apply** de.
+3. Birkaç dakika sonra `https://<isim>.onrender.com` gibi bir link alırsın. Arkadaşlarına bunu gönder 🎉
 
 > ℹ️ Ücretsiz planda sunucu 15 dk kullanılmayınca uyur. İlk açılış ~1 dk sürebilir (oyun *"Sunucuya bağlanılıyor…"* gösterir). Odalar bellekte tutulur, sunucu yeniden başlarsa açık odalar silinir.
 
@@ -150,5 +150,5 @@ npm test
 
 **İmposter** is a browser-based multiplayer social-deduction word game in Turkish. Everyone gets the same secret word except the imposter(s). Players take turns (random order, up to 2 minutes each) writing a one-word clue. After the clue rounds, everyone reveals their votes simultaneously, choosing as many players as there are imposters. The most-voted players are eliminated (ties lead to a revote, then a random draw). Finally each imposter gets 60 seconds to guess the secret word. Crewmates win only if every imposter is caught **and** none guesses the word.
 
-Built with Node.js, Express and Socket.IO, with a vanilla-JS frontend. The server is authoritative: imposters never receive the word and votes stay hidden until the reveal. It handles reconnects, host migration, offline players and kicks. Deploy for free on Render with the button above, or run locally with `npm install && npm start`.
+Built with Node.js, Express and Socket.IO, with a vanilla-JS frontend. The server is authoritative: imposters never receive the word and votes stay hidden until the reveal. It handles reconnects, host migration, offline players and kicks. A single deployment serves everyone: players open the same URL and create or join rooms by code. Deploy for free on Render (New → Blueprint, using `render.yaml`) or run locally with `npm install && npm start`.
 </details>
