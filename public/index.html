@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>İmposter 🕵️ Aranızdaki Sahtekârı Bulun!</title>
+  <meta name="description" content="Arkadaşlarınla oynayabileceğin Türkçe İmposter kelime oyunu. Linki paylaş, ismini yaz, oyna!" />
+  <meta property="og:title" content="İmposter 🕵️ Gel oynayalım!" />
+  <meta property="og:description" content="Herkes aynı kelimeyi görüyor… biri hariç. İmposter'ı bulabilecek misin?" />
+  <meta name="theme-color" content="#a78bfa" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕵️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <!-- ───────── Giriş ekranı ───────── -->
+  <section id="screen-home" class="screen">
+    <div class="home-wrap">
+      <h1 class="logo"><span class="logo-icon">🕵️</span> İmposter</h1>
+      <p class="tagline">Herkes aynı kelimeyi görüyor… <b>biri hariç!</b></p>
+
+      <div class="card home-card">
+        <div id="join-banner" class="join-banner hidden"></div>
+
+        <label class="field-label">Avatarını seç</label>
+        <div class="avatar-pick">
+          <div id="avatar-preview" class="avatar-big">🐱</div>
+          <div id="avatar-grid" class="avatar-grid"></div>
+        </div>
+
+        <label class="field-label" for="name-input">Kullanıcı adın</label>
+        <input id="name-input" class="input" maxlength="16" placeholder="ör. Kurnaz Tilki" autocomplete="nickname" enterkeyhint="go" />
+
+        <div id="home-actions-join" class="home-actions hidden">
+          <button id="btn-join-link" class="btn btn-primary btn-lg">🚪 Odaya Katıl</button>
+          <button id="btn-new-instead" class="btn-link">ya da yeni bir oda kur</button>
+        </div>
+
+        <div id="home-actions-default" class="home-actions">
+          <button id="btn-create" class="btn btn-primary btn-lg">✨ Yeni Oda Kur</button>
+          <div class="divider"><span>ya da koda katıl</span></div>
+          <div class="row">
+            <input id="code-input" class="input code-input" maxlength="4" placeholder="KOD" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+            <button id="btn-join-code" class="btn btn-secondary">Katıl</button>
+          </div>
+        </div>
+        <p id="home-error" class="error-text" role="alert"></p>
+      </div>
+
+      <details class="card howto">
+        <summary>📖 Nasıl oynanır?</summary>
+        <ol>
+          <li>Bir oda kur, linki arkadaşlarına at. Herkes ismini yazıp katılır.</li>
+          <li>Herkese aynı gizli kelime gösterilir — <b>imposter</b> hariç! O sadece "Sen İmposter'sın" görür.</li>
+          <li>Rastgele sırayla herkes kelimeyi çağrıştıran <b>tek bir kelime</b> yazar (en fazla 2 dk).</li>
+          <li>Turlar bitince herkes aynı anda oyunu açıklar. İmposter sayısı kadar kişi seçilir.</li>
+          <li>En çok oy alanlar elenir. Sonunda imposter 1 dakika içinde gizli kelimeyi tahmin etmeye çalışır.</li>
+          <li>Masumlar kazanır: tüm imposter'lar yakalanır <b>ve</b> kelimeyi bilemezlerse. Yoksa imposter kazanır 😈</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <!-- ───────── Oda ekranı ───────── -->
+  <section id="screen-room" class="screen hidden">
+    <header class="topbar">
+      <div class="brand">🕵️ <span>İmposter</span></div>
+      <button id="btn-room-code" class="chip code-chip" title="Davet linkini kopyala">
+        <span class="muted">Oda</span> <b id="room-code">----</b> <span>🔗</span>
+      </button>
+      <div class="topbar-actions">
+        <button id="btn-restart" class="icon-btn hidden" title="Oyunu baştan başlat">↺</button>
+        <button id="btn-sound" class="icon-btn" title="Ses aç/kapat">🔊</button>
+        <button id="btn-leave" class="icon-btn" title="Odadan ayrıl">🚪</button>
+      </div>
+    </header>
+
+    <div id="conn-banner" class="conn-banner hidden">📡 Bağlantı koptu, yeniden bağlanılıyor…</div>
+
+    <main class="room-layout">
+      <div class="table-col">
+        <div id="table" class="table-area">
+          <div class="table-felt"><div id="table-center" class="table-center"></div></div>
+          <svg id="arrows" class="arrows" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div id="table-clues"></div>
+          <div id="seats"></div>
+        </div>
+        <div id="spectators" class="spectators"></div>
+        <div id="reactions" class="reactions"></div>
+      </div>
+      <aside class="side-col">
+        <div id="panel" class="card panel"></div>
+        <div id="log" class="card log"></div>
+      </aside>
+    </main>
+  </section>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true"></div>
+  <canvas id="confetti" class="confetti"></canvas>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>
