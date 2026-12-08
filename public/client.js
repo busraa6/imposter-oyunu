@@ -86,6 +86,8 @@
   let prevGameId = null;
   let prevClues = 0;
   let lastTickSec = null;
+  const seenClues = new Set(); // masaya daha önce konmuş ipuçları (animasyon tekrar oynamasın)
+  let lastArrowsKey = '';
   let muted = store.get('muted', false);
   let busy = false;
 
@@ -397,10 +399,13 @@
         const c = last[id];
         if (!c) continue;
         const a = pos[id].a;
-        const cr = window.innerWidth < 520 ? 24 : 27;
+        const cr = window.innerWidth < 520 ? 21 : 27;
         const x = 50 + cr * Math.cos(a);
         const y = 50 + cr * Math.sin(a);
-        clueEls.push(h('div', { class: 'table-clue' + (c.timedOut ? ' timeout' : ''), style: `left:${x}%;top:${y}%`, title: `${nameOf(id)} (${c.round}. tur)` }, c.timedOut ? '⏰ pas' : c.text));
+        const ck = `${g.id}|${id}|${c.round}`;
+        const fresh = !seenClues.has(ck);
+        seenClues.add(ck);
+        clueEls.push(h('div', { class: 'table-clue' + (c.timedOut ? ' timeout' : '') + (fresh ? ' new' : ''), style: `left:${x}%;top:${y}%`, title: `${nameOf(id)} (${c.round}. tur)` }, c.timedOut ? '⏰ pas' : c.text));
       }
     }
     $('#table-clues').replaceChildren(...clueEls);
@@ -408,6 +413,9 @@
     // Oy okları
     const svg = $('#arrows');
     svg.replaceChildren();
+    const ak = showVotes ? `${g.id}|${g.voteRounds.length}` : '';
+    svg.classList.toggle('anim', !!ak && ak !== lastArrowsKey);
+    lastArrowsKey = ak;
     if (showVotes) {
       const NS = 'http://www.w3.org/2000/svg';
       const defs = document.createElementNS(NS, 'defs');
