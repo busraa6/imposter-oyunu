@@ -87,8 +87,6 @@ Kurulum yok, üyelik yok: oda kur → linki paylaş → herkes ismini yazıp kat
 
 ## 🚀 Kendi sunucunda yayınla (ücretsiz)
 
-> Google Sites, GitHub Pages gibi **statik** siteler bu oyunu çalıştıramaz, çünkü odaları, süreleri ve oylamayı yöneten canlı bir sunucu gerekir.
-
 Tek bir yayın yeterli: herkes aynı linke girer, isterse kendi odasını kurar, isterse arkadaşının oda koduyla katılır. Aynı anda yüzlerce oda çalışabilir.
 
 ### Render.com (önerilen, ücretsiz)
