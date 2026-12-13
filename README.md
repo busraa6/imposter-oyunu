@@ -7,6 +7,8 @@
 Arkadaşlarınla tarayıcıdan oynayabileceğin, Türkçe, çok oyunculu bir sosyal çıkarım / kelime oyunu.
 Kurulum yok, üyelik yok: oda kur → linki paylaş → herkes ismini yazıp katılsın.
 
+oyunun linki: https://imposter-oyunu-4mj8.onrender.com
+
 ![Node.js](https://img.shields.io/badge/Node.js-18%2B-5FA04E?logo=nodedotjs&logoColor=white)
 ![Socket.IO](https://img.shields.io/badge/Socket.IO-4-010101?logo=socketdotio)
 ![Vanilla JS](https://img.shields.io/badge/Frontend-Vanilla%20JS-F7DF1E?logo=javascript&logoColor=black)
